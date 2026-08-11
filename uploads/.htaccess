@@ -1,0 +1,20 @@
+# Uploaded media only. Never execute anything in this tree, whatever the
+# extension, in case a crafted file makes it past the upload validation.
+
+Options -Indexes -ExecCGI
+
+php_flag engine off
+
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phps .cgi .pl .py
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .phps
+
+AddType text/plain .php .phtml .php3 .php4 .php5 .php7 .phps .cgi .pl .py .html .htm
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Content-Disposition "inline"
+</IfModule>

@@ -1,0 +1,53 @@
+# ===========================================================================
+# Portfolio - plain PHP, everything served from this directory.
+#
+#   /                     -> index.php
+#   /admin.php            -> admin panel (redirects to login or dashboard)
+#   /uploads/...          -> user-uploaded media
+# ===========================================================================
+
+Options -Indexes
+DirectoryIndex index.php
+
+# ---------------------------------------------------------------------------
+# Include-only files. They are required by the page scripts, which Apache
+# never sees, so denying direct HTTP access costs nothing and blocks a whole
+# class of probing.
+# ---------------------------------------------------------------------------
+<FilesMatch "^(config|database|functions|auth|header|footer|admin_header|admin_footer|project_form|skill_form|experience_form|education_form|certification_form)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# ---------------------------------------------------------------------------
+# Security headers
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Caching: long for static assets, never for the PHP pages.
+# ---------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/plain application/json
+</IfModule>
