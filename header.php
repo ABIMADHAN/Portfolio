@@ -23,7 +23,7 @@ $navItems = [
     'projects.php'       => 'Projects',
     'experience.php'     => 'Experience',
     'education.php'      => 'Education',
-    'certifications.php' => 'Certifications',
+
     'contact.php'        => 'Contact',
 ];
 ?>
@@ -49,7 +49,10 @@ $navItems = [
   <meta property="og:image" content="<?= e_url(setting('profile_image')) ?>">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer">

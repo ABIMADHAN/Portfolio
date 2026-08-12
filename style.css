@@ -1,6 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
-
 :root {
+  --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-manrope: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: var(--font-inter);
+  --font-heading: var(--font-manrope);
   --primary: #2563eb;
   --accent: #3b82f6;
   --bg: #0f172a;
@@ -87,21 +89,35 @@
   box-sizing: border-box;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-inter);
+  font-size: inherit;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family:
-    Manrope,
-    Segoe UI,
-    sans-serif;
+  font-family: var(--font-body);
   background: var(--gradient-bg);
   color: var(--text);
   line-height: 1.6;
   min-height: 100%;
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
 }
 
 ::selection {
@@ -159,7 +175,7 @@ img {
   display: grid;
   place-items: center;
   color: #fff;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.3rem;
   font-weight: 700;
   box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5);
@@ -266,7 +282,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-heading);
 }
 
 .brand-mark {
@@ -370,7 +386,7 @@ main {
 }
 
 .section-title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.6rem, 2.8vw, 2.45rem);
   margin: 0;
 }
@@ -410,7 +426,7 @@ main {
 }
 
 .hero h1 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(2rem, 5vw, 3.75rem);
   line-height: 1.08;
   margin: 1rem 0 0.75rem;
@@ -523,7 +539,7 @@ textarea:focus-visible {
 
 .metric strong {
   display: block;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.45rem;
 }
 
@@ -633,7 +649,7 @@ textarea:focus-visible {
 .card h4 {
   margin-top: 0;
   margin-bottom: 0.5rem;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-heading);
 }
 
 .card p,
@@ -1122,7 +1138,7 @@ textarea.error {
 
 /* Sub-heading above each grouped block on the skills page. */
 .group-title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.15rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
