@@ -239,9 +239,16 @@ function save_upload(string $field, string $folder, string $kind = 'image', stri
         throw new RuntimeException('Invalid upload.');
     }
 
-    $isImage  = $kind === 'image';
-    $allowed  = $isImage ? ALLOWED_IMAGE_EXT : ALLOWED_FILE_EXT;
-    $maxBytes = $isImage ? MAX_IMAGE_BYTES : MAX_FILE_BYTES;
+    $isCert  = $kind === 'cert' || $kind === 'certificate';
+    $isImage = $kind === 'image';
+    
+    if ($isCert) {
+        $allowed  = array_merge(ALLOWED_IMAGE_EXT, ['pdf']);
+        $maxBytes = MAX_FILE_BYTES;
+    } else {
+        $allowed  = $isImage ? ALLOWED_IMAGE_EXT : ALLOWED_FILE_EXT;
+        $maxBytes = $isImage ? MAX_IMAGE_BYTES : MAX_FILE_BYTES;
+    }
 
     if ((int) $file['size'] > $maxBytes) {
         throw new RuntimeException('File is too large. Limit is ' . round($maxBytes / 1048576, 1) . ' MB.');
@@ -253,7 +260,7 @@ function save_upload(string $field, string $folder, string $kind = 'image', stri
     }
 
     // Confirm images really are images rather than trusting the extension.
-    if ($isImage && @getimagesize($file['tmp_name']) === false) {
+    if (in_array($ext, ALLOWED_IMAGE_EXT, true) && @getimagesize($file['tmp_name']) === false) {
         throw new RuntimeException('That file is not a readable image.');
     }
 

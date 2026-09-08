@@ -56,17 +56,24 @@ $editId = $editId ?? 0;
     </div>
 
     <div class="field span-2">
-      <label for="image">Certificate image</label>
-      <input class="input" id="image" name="image" type="file" accept="image/*">
-      <p class="hint">JPG, PNG, WEBP or GIF up to 4 MB. Saved to uploads/certificates/.</p>
+      <label for="image">Certificate file (Image or PDF)</label>
+      <input class="input" id="image" name="image" type="file" accept="image/*,.pdf">
+      <p class="hint">JPG, PNG, WEBP, GIF or PDF up to 10 MB. Saved to uploads/certificates/.</p>
 
       <?php if ($item['image'] !== ''): ?>
         <div class="current-file">
-          <img src="<?= e_url($item['image']) ?>" alt="Current certificate">
+          <?php if (str_ends_with(strtolower($item['image']), '.pdf')): ?>
+            <div style="font-size: 2rem; color: var(--primary); display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; background: rgba(0,0,0,0.05); border-radius: 8px;">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+          <?php else: ?>
+            <img src="<?= e_url($item['image']) ?>" alt="Current certificate">
+          <?php endif; ?>
           <div>
-            <span class="muted-line"><?= e($item['image']) ?></span>
-            <label class="check">
-              <input type="checkbox" name="remove_image" value="1"> Remove this image
+            <span class="muted-line"><?= e($item['image']) ?></span><br>
+            <a href="<?= e_url($item['image']) ?>" target="_blank" rel="noopener" class="btn ghost small" style="margin-top: 4px;">View file</a>
+            <label class="check" style="margin-top: 6px;">
+              <input type="checkbox" name="remove_image" value="1"> Remove this file
             </label>
           </div>
         </div>

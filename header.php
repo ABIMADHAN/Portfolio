@@ -23,7 +23,7 @@ $navItems = [
     'projects.php'       => 'Projects',
     'experience.php'     => 'Experience',
     'education.php'      => 'Education',
-
+    'certifications.php' => 'Certifications',
     'contact.php'        => 'Contact',
 ];
 ?>
